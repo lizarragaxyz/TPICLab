@@ -9,6 +9,8 @@ int llenos = 0;
 float nPrev = 0.0;
 float media = 0.0;
 float desv10 = 0.0;                   // desviacion estandar x 10
+float TF = 0.0;                       // T1 en grados Fahrenheit (PARTE 2: usted lo calcula)
+float TK = 0.0;                       // T1 en kelvin (PARTE 2: usted lo calcula)
 
 void setup() {
   lab.begin();                        // 20 lecturas por segundo
@@ -21,6 +23,11 @@ void setup() {
   // lab.senal("T2", lab.T2);
   lab.senal("media", media);
   // lab.senal("desv_x10", desv10);
+
+  // PARTE 2 (unidades): despues de completar el calculo en loop(), quite el //
+  // de estas dos lineas y ponga // a las de T1 y media para ver una a la vez.
+  // lab.senal("T1_F", TF);
+  // lab.senal("T1_K", TK);
 
   lab.programar(60, "n 1");
   lab.programar(120, "n 50");
@@ -43,5 +50,9 @@ void loop() {
   float var = 0.0;
   for (int i = 0; i < llenos; i++) var += sq(buf[i] - media);
   desv10 = 10.0 * sqrt(var / llenos);
+
+  // PARTE 2 (unidades): lab.T1 llega en grados Celsius. Complete y descomente:
+  // TF = ...;                          // grados Fahrenheit
+  // TK = ...;                          // kelvin
   lab.graficar();
 }
